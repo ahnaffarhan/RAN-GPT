@@ -1,0 +1,27 @@
+{
+    "start_time": "2026-08-30T00:00:00",
+    "end_time": "2026-11-27T23:45:00",
+    "history_days": 90,
+    "interval_minutes": 15,
+    "samples_per_day": 96,
+    "num_timestamps": 8640,
+    "num_users": 500,
+    "zones": [
+        "background",
+        "commercial",
+        "office",
+        "residential",
+        "transport"
+    ],
+    "num_zone_observations": 43200,
+    "user_demand_shape": [
+        8640,
+        500
+    ],
+    "random_seed": 42,
+    "synthetic_data": true,
+    "growth_start_multiplier": 1.0,
+    "growth_end_multiplier": 1.15,
+    "daily_autoregressive_coefficient": 0.75,
+    "daily_noise_std": 0.08
+}

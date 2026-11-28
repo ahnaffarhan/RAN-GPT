@@ -1,0 +1,51 @@
+{
+    "synthetic_data": true,
+    "reconstruction_method": "historical_mean",
+    "propagation_model": "sionna",
+    "allocation_policy": "proportional",
+    "maximum_deployments": 3,
+    "traffic_scenarios": {
+        "night": "2026-11-23T03:00:00",
+        "morning": "2026-11-23T08:00:00",
+        "office": "2026-11-23T12:00:00",
+        "evening": "2026-11-23T18:00:00",
+        "late_evening": "2026-11-23T21:00:00",
+        "weekend": "2026-11-21T12:00:00"
+    },
+    "risk_weights": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+    ],
+    "forecast_simulations": 3456,
+    "oracle_simulations": 3456,
+    "total_simulations": 6912,
+    "forecast_runtime_seconds": 9.636746958014555,
+    "oracle_runtime_seconds": 10.068608083005529,
+    "selected_deployments": {
+        "baseline": [],
+        "peak_only": [
+            "S1",
+            "S6",
+            "S13"
+        ],
+        "average_case": [
+            "S1",
+            "S6",
+            "S11"
+        ],
+        "balanced_robust": [
+            "S1",
+            "S6",
+            "S13"
+        ],
+        "worst_case": [
+            "S1",
+            "S6",
+            "S13"
+        ]
+    },
+    "total_runtime_seconds": 20.07610233296873
+}

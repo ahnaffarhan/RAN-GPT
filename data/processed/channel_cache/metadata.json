@@ -1,0 +1,71 @@
+{
+    "simulation_name": "Urban RAN Capacity Planning",
+    "random_seed": 42,
+    "configuration": {
+        "simulation": {
+            "name": "Urban RAN Capacity Planning",
+            "random_seed": 42
+        },
+        "area": {
+            "width_m": 1000.0,
+            "height_m": 1000.0
+        },
+        "radio": {
+            "carrier_frequency_hz": 3500000000.0,
+            "bandwidth_hz": 40000000.0,
+            "subcarrier_spacing_hz": 30000.0,
+            "subcarriers_per_prb": 12,
+            "num_prbs": 106,
+            "noise_figure_db": 7.0,
+            "thermal_noise_density_dbm_hz": -174.0
+        },
+        "macro_cells": {
+            "count": 7,
+            "transmit_power_dbm": 46.0,
+            "antenna_height_m": 25.0,
+            "inter_site_distance_m": 350.0
+        },
+        "small_cells": {
+            "candidate_count": 15,
+            "transmit_power_dbm": 30.0,
+            "antenna_height_m": 10.0
+        },
+        "users": {
+            "count": 500,
+            "antenna_height_m": 1.5
+        },
+        "traffic": {
+            "interval_minutes": 15,
+            "history_days": 90
+        }
+    },
+    "num_users": 500,
+    "num_macro_cells": 7,
+    "num_small_cell_candidates": 15,
+    "num_links": 11000,
+    "matrix_shape": [
+        500,
+        22
+    ],
+    "carrier_frequency_hz": 3500000000.0,
+    "occupied_bandwidth_hz": 38160000.0,
+    "sionna_version": "2.2.0",
+    "torch_version": "2.15.0",
+    "numpy_version": "2.5.5",
+    "device": "cpu",
+    "spec_version": "19.2",
+    "antenna_configuration": "SISO",
+    "antenna_pattern": "omni",
+    "polarization": "V",
+    "all_users_outdoor": true,
+    "all_users_stationary": true,
+    "shadow_fading_enabled": true,
+    "spatial_consistency_enabled": false,
+    "num_time_samples": 1,
+    "frequency_chunk_size": 32,
+    "analytical_runtime_seconds": 0.0008169999928213656,
+    "sionna_runtime_seconds": 2.9857044579694048,
+    "mean_difference_db": 0.30712173435733714,
+    "mae_db": 5.730732943123572,
+    "rmse_db": 7.275758128853556
+}

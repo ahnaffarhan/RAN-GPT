@@ -1,0 +1,96 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Environments
+.venv/
+venv/
+.env
+.env.*
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Credentials
+*.pem
+*.key
+
+# Model weights
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# Large simulation outputs
+*.npy
+*.npz
+*.h5
+*.pkl
+
+# Raw datasets
+data/raw/
+
+# Processed datasets
+data/processed/*
+
+# Preserve channel cache
+!data/processed/channel_cache/
+!data/processed/channel_cache/channel_gains.npz
+!data/processed/channel_cache/metadata.json
+
+# Synthetic datasets
+data/synthetic/*
+
+# Preserve demonstration traffic
+!data/synthetic/traffic/
+!data/synthetic/traffic/user_traffic_history.npz
+!data/synthetic/traffic/zone_traffic_history.csv
+!data/synthetic/traffic/metadata.json
+
+# Generated experiment outputs
+results/*
+
+# Preserve forecasting results
+!results/forecasting/
+!results/forecasting/*.csv
+!results/forecasting/*.json
+
+# Preserve optimization benchmarks
+!results/allocation_policy_benchmark/
+!results/exhaustive_optimization/
+!results/search_benchmark/
+!results/robust_optimization/
+!results/reconstruction_comparison/
+!results/forecast_integration/
+
+# Preserve original agent experiment
+!results/agent_experiments/
+results/agent_experiments/*
+!results/agent_experiments/agent_run_20261128_035930.json
+!results/agent_experiments/agent_run_20261128_035930_evaluation.json
+!results/agent_experiments/agent_report_20261128_035930.md
+!results/agent_experiments/agent_run_20261128_035930_verified_report.md
+
+# Preserve verified agent experiments
+!results/verified_agent_experiments/
+results/verified_agent_experiments/*
+!results/verified_agent_experiments/verified_agent_run_20261128_041751.json
+!results/verified_agent_experiments/verified_agent_run_20261128_043155.json
+!results/verified_agent_experiments/verified_agent_report_20261128_041751.md
+!results/verified_agent_experiments/verified_agent_report_20261128_043155.md
+
+# Preserve trained XGBoost model
+!models/traffic_xgboost/xgboost_model.json
+!models/traffic_xgboost/metadata.json

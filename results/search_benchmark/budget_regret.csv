@@ -1,0 +1,5 @@
+maximum_budget,forecast_selected_deployment,oracle_selected_deployment,realized_throughput_mbps,oracle_throughput_mbps,decision_regret_mbps,decision_regret_percent
+0,baseline,baseline,526.0878072481214,526.0878072481214,0.0,0.0
+1,S1,S1,604.001402670496,604.001402670496,0.0,0.0
+2,S1+S6,S1+S13,632.5473834675921,641.9202725999173,9.372889132325326,1.7365099405503137
+3,S1+S6+S13,S1+S6+S13,672.2013288633004,672.2013288633004,0.0,0.0

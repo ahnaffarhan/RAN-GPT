@@ -1,0 +1,4 @@
+allocation_policy,greedy_sites,exhaustive_sites,optimality_gap_mbps,optimality_gap_percent,greedy_evaluations,exhaustive_evaluations,evaluation_reduction_percent
+proportional,S1+S6+S13,S1+S6+S13,0.0,0.0,43,576,92.53472222222221
+max_min,S1+S6+S9,S1+S6+S9,0.0,0.0,43,576,92.53472222222221
+max_throughput,S1+S6+S9,S1+S6+S9,0.0,0.0,43,576,92.53472222222221

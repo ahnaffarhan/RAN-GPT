@@ -1,0 +1,38 @@
+
+# RAN-GPT Network Configuration
+
+simulation:
+  name: "Urban RAN Capacity Planning"
+  random_seed: 42
+
+area:
+  width_m: 1000
+  height_m: 1000
+
+radio:
+  carrier_frequency_hz: 3.5e9
+  bandwidth_hz: 40.0e6
+  subcarrier_spacing_hz: 30000
+  subcarriers_per_prb: 12
+  num_prbs: 106
+  noise_figure_db: 7.0
+  thermal_noise_density_dbm_hz: -174.0
+
+macro_cells:
+  count: 7
+  transmit_power_dbm: 46.0
+  antenna_height_m: 25.0
+  inter_site_distance_m: 350.0
+
+small_cells:
+  candidate_count: 15
+  transmit_power_dbm: 30.0
+  antenna_height_m: 10.0
+
+users:
+  count: 500
+  antenna_height_m: 1.5
+
+traffic:
+  interval_minutes: 15
+  history_days: 90

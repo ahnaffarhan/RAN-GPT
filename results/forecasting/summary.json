@@ -1,0 +1,32 @@
+{
+    "selected_experiment": "deep",
+    "validation_metrics": {
+        "mae_mbps": 17.694898956375155,
+        "rmse_mbps": 27.527160702206476,
+        "wape_percent": 15.028891193495458,
+        "bias_mbps": -0.0590917083430669
+    },
+    "test_metrics": {
+        "mae_mbps": 19.402243519973524,
+        "rmse_mbps": 29.560087796821346,
+        "wape_percent": 14.685284769557716,
+        "bias_mbps": -0.5134471598736565
+    },
+    "persistence_test_metrics": {
+        "mae_mbps": 26.3670719813332,
+        "rmse_mbps": 40.04346352837157,
+        "wape_percent": 19.956865307184472,
+        "bias_mbps": 0.014370015273057547
+    },
+    "mae_improvement_percent": 26.41487255881308,
+    "rmse_improvement_percent": 26.179992457751684,
+    "training_rows": 27885,
+    "validation_rows": 5975,
+    "test_rows": 5980,
+    "train_end": "2026-11-03 02:00:00",
+    "validation_end": "2026-11-15 12:45:00",
+    "test_end": "2026-11-27 23:45:00",
+    "evaluation_protocol": "rolling_one_step_ahead",
+    "forecast_horizon_minutes": 15,
+    "synthetic_data": true
+}
