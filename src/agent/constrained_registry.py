@@ -117,18 +117,28 @@ class ConstrainedToolRegistry(ToolRegistry):
                     self.requirements.allocation_policy,
                 )
 
-        if tool_name in {
-            "simulate_deployment",
-            "optimize_deployment",
-            "validate_recommendation",
-        }:
+                if tool_name in {
+                    "simulate_deployment",
+                    "optimize_deployment",
+                    "validate_recommendation",
+                }:
 
-            if self.locked_bias is not None:
+                    prepared.setdefault(
+                        "small_cell_bias_db",
+                        self.requirements.small_cell_bias_db,
+                    )
 
-                prepared.setdefault(
-                    "small_cell_bias_db",
-                    self.locked_bias,
-                )
+                if tool_name == "validate_recommendation":
+
+                    prepared.setdefault(
+                        "require_no_overloaded_cells",
+                        self.requirements.require_no_overloaded_cells,
+                    )
+
+                    prepared.setdefault(
+                        "max_offered_load_percent",
+                        self.requirements.max_offered_load_percent,
+                    )
 
         return prepared
 
@@ -253,23 +263,27 @@ class ConstrainedToolRegistry(ToolRegistry):
 
         # Preserve association bias.
 
-        if (
-            self.locked_bias is not None
-            and "small_cell_bias_db" in validated
-        ):
+        # Preserve operator-defined association bias.
 
-            if (
-                validated["small_cell_bias_db"]
-                != self.locked_bias
-            ):
+        if "small_cell_bias_db" in validated:
 
-                raise ValueError(
-                    "Engineering configuration conflict: "
-                    f"small_cell_bias_db is locked to "
-                    f"{self.locked_bias}."
+            self.require_equal(
+                "small_cell_bias_db",
+                validated["small_cell_bias_db"],
+                requirements.small_cell_bias_db,
+            )
+
+            if self.locked_bias is not None:
+
+                self.require_equal(
+                    "locked_small_cell_bias_db",
+                    validated["small_cell_bias_db"],
+                    self.locked_bias,
                 )
 
         # Preserve performance constraints.
+
+         # Preserve performance constraints.
 
         if tool_name == "validate_recommendation":
 
@@ -293,6 +307,18 @@ class ConstrainedToolRegistry(ToolRegistry):
                 "require_improvement",
                 validated["require_improvement"],
                 requirements.require_improvement,
+            )
+
+            self.require_equal(
+                "require_no_overloaded_cells",
+                validated["require_no_overloaded_cells"],
+                requirements.require_no_overloaded_cells,
+            )
+
+            self.require_equal(
+                "max_offered_load_percent",
+                validated["max_offered_load_percent"],
+                requirements.max_offered_load_percent,
             )
 
         return validated

@@ -9,10 +9,20 @@ class PlanningRequirements:
     timestamp: str
     max_deployments: int = 3
     strategy: str = "greedy"
+
     min_traffic_satisfaction_percent: float = 50.0
     min_user_satisfaction_percent: float = 10.0
+
     require_improvement: bool = True
+
     allocation_policy: str | None = None
+
+    # Operator-controlled association bias.
+    small_cell_bias_db: float = 0.0
+
+    # Optional operator-controlled congestion constraints.
+    require_no_overloaded_cells: bool = False
+    max_offered_load_percent: float | None = None
 
 
 def evaluate_agent_run(
@@ -226,6 +236,20 @@ def evaluate_agent_run(
             validation_bias,
             optimization_bias,
         )
+        check(
+            "requested_association_bias",
+            (
+                optimization_bias
+                == requirements.small_cell_bias_db
+                and validation_bias
+                == requirements.small_cell_bias_db
+            ),
+            {
+                "optimization_bias_db": optimization_bias,
+                "validation_bias_db": validation_bias,
+            },
+            requirements.small_cell_bias_db,
+        )
 
         # Enforce allocation policy only when
         # explicitly specified by the operator.
@@ -271,6 +295,34 @@ def evaluate_agent_run(
             actual_improvement_requirement,
             requirements.require_improvement,
         )
+        # Verify optional congestion constraints.
+
+        actual_no_overload_requirement = va.get(
+            "require_no_overloaded_cells",
+            False,
+        )
+
+        check(
+            "no_overload_requirement_preserved",
+            actual_no_overload_requirement
+            == requirements.require_no_overloaded_cells,
+            actual_no_overload_requirement,
+            requirements.require_no_overloaded_cells,
+        )
+
+        actual_maximum_load_requirement = va.get(
+            "max_offered_load_percent",
+            None,
+        )
+
+        check(
+            "maximum_offered_load_requirement_preserved",
+            actual_maximum_load_requirement
+            == requirements.max_offered_load_percent,
+            actual_maximum_load_requirement,
+            requirements.max_offered_load_percent,
+        )
+        
 
         # Verify numerical agreement between
         # optimization and independent validation.
@@ -370,6 +422,34 @@ def evaluate_agent_run(
                 reduction > 0,
                 reduction,
                 "greater than 0 Mbps",
+            )
+        # Independently verify optional congestion targets.
+
+        if requirements.require_no_overloaded_cells:
+
+            overloaded_cells = proposed[
+                "num_overloaded_cells"
+            ]
+
+            check(
+                "no_overloaded_cells_achieved",
+                overloaded_cells == 0,
+                overloaded_cells,
+                0,
+            )
+
+        if requirements.max_offered_load_percent is not None:
+
+            maximum_load = proposed[
+                "maximum_offered_load_percent"
+            ]
+
+            check(
+                "maximum_offered_load_achieved",
+                maximum_load
+                <= requirements.max_offered_load_percent,
+                maximum_load,
+                requirements.max_offered_load_percent,
             )
 
         check(

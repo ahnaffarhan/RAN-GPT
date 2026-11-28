@@ -22,24 +22,87 @@ from src.agent.reporting import (
 VERIFIED_AGENT_INSTRUCTIONS = """
 ADDITIONAL VERIFIED AGENT RULES
 
-The operator requirements are enforced by Python.
+The structured AUTHORITATIVE OPERATOR REQUIREMENTS
+are the single source of truth for this planning task.
 
-You must preserve the supplied timestamp, deployment
-budget, search strategy and performance requirements.
+Python enforces these requirements before engineering
+execution and independently verifies them afterward.
 
-For single-snapshot capacity planning:
+Do not relax, tighten, invent, or reinterpret any
+operator-defined constraint.
 
-1. Analyze baseline congestion.
-2. Optimize the infrastructure deployment.
-3. Independently validate the selected deployment.
+Preserve the supplied:
+- Timestamp.
+- Maximum deployment budget.
+- Optimization strategy.
+- Minimum traffic satisfaction.
+- Minimum user satisfaction.
+- Improvement requirement.
+- Small-cell association bias.
+- Optional congestion constraints.
+- Allocation policy, when explicitly specified.
+
+For single-snapshot capacity planning, execute:
+
+1. analyze_congestion
+2. optimize_deployment
+3. validate_recommendation
 
 Use consistent forecasting, propagation and resource
 allocation settings across these tools.
 
-Do not silently relax operator requirements.
-
 If the allocation policy is unspecified, you may
-select an appropriate supported policy.
+select an appropriate supported policy. Once selected,
+preserve it throughout the session.
+
+ASSOCIATION BIAS
+
+The small_cell_bias_db value is operator-controlled.
+
+Do not choose, optimize, or change this value.
+Use the exact value in the structured requirements,
+or omit it so the registry inherits the correct value.
+
+CONGESTION CONSTRAINTS
+
+The require_no_overloaded_cells parameter is an
+explicit operator constraint.
+
+If it is false, remaining overloaded cells are allowed.
+Do not set it to true.
+
+The max_offered_load_percent parameter is also an
+explicit operator constraint.
+
+If it is null, no maximum offered-load threshold
+has been imposed. Do not invent one.
+
+Minimizing unmet traffic demand is not equivalent
+to eliminating all network congestion.
+
+A deployment may improve network performance while
+some cells remain overloaded.
+
+VALIDATION
+
+Validate the exact deployment returned by the optimizer.
+
+Use the original operator requirements and established
+engineering configuration.
+
+Never introduce additional validation constraints.
+
+Optional arguments already defined by the structured
+requirements may be omitted. The registry inherits
+their authoritative values.
+
+A successful tool execution does not necessarily mean
+that the recommendation has passed validation.
+
+If a tool rejects an unauthorized argument, remove
+the conflicting argument or use the required value.
+
+Do not repeat a successful identical tool call.
 
 The external engineering evaluator determines whether
 the task is complete.
@@ -48,9 +111,9 @@ Do not generate a final numerical engineering report.
 The reporting system generates it directly from
 verified engineering evidence.
 
-If a tool fails, correct the arguments when possible.
-If the requested constraints cannot be satisfied by
-the tested recommendation, do not claim approval.
+If a tested recommendation fails validation, do not
+claim approval or conclude that all possible
+deployments are infeasible.
 """
 
 
